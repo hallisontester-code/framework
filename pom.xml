@@ -1,0 +1,236 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>br.sicoob.homologacao</groupId>
+	<artifactId>frameworkTest</artifactId>
+	<version>4.2.0.0-SNAPSHOT</version>
+
+	<properties>
+		<project.build.sourceEncoding>ISO-8859-1</project.build.sourceEncoding>
+		<org.testng.version>7.10.2</org.testng.version>
+		<org.slf4j.version>2.0.16</org.slf4j.version>
+		<io.qameta.allure.version>2.29.0</io.qameta.allure.version>
+		<com.googlecode.json-simple.version>1.1.1</com.googlecode.json-simple.version>
+		<org.seleniumhq.selenium.version>4.35.0</org.seleniumhq.selenium.version>
+		<io.appium.version>10.0.0</io.appium.version>
+		<org.apache.poi.version>5.2.4</org.apache.poi.version>
+		<org.apache.poi.ooxml.version>5.2.4</org.apache.poi.ooxml.version>
+		<net.sourceforge.jexcelapi.version>2.6.12</net.sourceforge.jexcelapi.version>
+		<org.mongodb.version>5.0.0</org.mongodb.version>
+		<com.ibm.db2.version>11.1.4.4</com.ibm.db2.version>
+		<joda-time.version>2.12.7</joda-time.version>
+		<net.sourceforge.jtds.version>1.3.1</net.sourceforge.jtds.version>
+		<maven.compiler.source>17</maven.compiler.source>
+		<maven.compiler.target>17</maven.compiler.target>
+		<maven.compiler.release>17</maven.compiler.release>
+		<br.com.sicoob.sws.version>2.0.0.1</br.com.sicoob.sws.version>
+		<io.rest-assured.version>5.4.0</io.rest-assured.version>
+		<com.google.code.gson.version>2.10.1</com.google.code.gson.version>
+		<ngwebdriver.version>1.2</ngwebdriver.version>
+		<org.json.version>20231013</org.json.version>
+		<com.fasterxml.jackson.core.version>2.16.0-rc1</com.fasterxml.jackson.core.version>
+		<com.github.javafaker.version>1.0.2</com.github.javafaker.version>
+		<org.springframework.version>6.1.14</org.springframework.version>
+		<org.awaitility.version>4.2.0</org.awaitility.version>
+		<org.jsoup.version>1.16.2</org.jsoup.version>
+		<com.oracle.jdbc.version>23.3.0.23.09</com.oracle.jdbc.version>
+		<yandex.qatools.ashot.version>1.5.4</yandex.qatools.ashot.version>
+		<com.networknt.json-schema-validator.version>1.5.1</com.networknt.json-schema-validator.version>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>br.com.sicoob.framework.pom</groupId>
+			<artifactId>super-pom</artifactId>
+			<version>3.2.7</version>
+			<type>pom</type>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi</artifactId>
+			<version>${org.apache.poi.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>${org.apache.poi.ooxml.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>net.sourceforge.jexcelapi</groupId>
+			<artifactId>jxl</artifactId>
+			<version>${net.sourceforge.jexcelapi.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-simple</artifactId>
+			<version>${org.slf4j.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.jsoup</groupId>
+			<artifactId>jsoup</artifactId>
+			<version>${org.jsoup.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.paulhammant</groupId>
+			<artifactId>ngwebdriver</artifactId>
+			<version>${ngwebdriver.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>br.com.sicoob.sws</groupId>
+			<artifactId>sws-emulador</artifactId>
+			<version>${br.com.sicoob.sws.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.testng</groupId>
+			<artifactId>testng</artifactId>
+			<version>${org.testng.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.googlecode.json-simple</groupId>
+			<artifactId>json-simple</artifactId>
+			<version>${com.googlecode.json-simple.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.seleniumhq.selenium</groupId>
+			<artifactId>selenium-java</artifactId>
+			<version>${org.seleniumhq.selenium.version}</version>
+		</dependency>
+		
+		<dependency>
+			<groupId>io.appium</groupId>
+			<artifactId>java-client</artifactId>
+			<version>${io.appium.version}</version>
+				<exclusions>
+		            <exclusion>
+		                <groupId>org.seleniumhq.selenium</groupId>
+		                <artifactId>selenium-api</artifactId>
+		            </exclusion>
+		            <exclusion>
+		                <groupId>org.seleniumhq.selenium</groupId>
+		                <artifactId>selenium-remote-driver</artifactId>
+		            </exclusion>
+		            <exclusion>
+		                <groupId>org.seleniumhq.selenium</groupId>
+		                <artifactId>selenium-support</artifactId>
+		            </exclusion>
+		        </exclusions>
+		</dependency>
+
+		<dependency>
+			<groupId>org.mongodb</groupId>
+			<artifactId>mongodb-driver-sync</artifactId>
+			<version>${org.mongodb.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.ibm.db2</groupId>
+			<artifactId>jcc</artifactId>
+			<version>${com.ibm.db2.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>net.sourceforge.jtds</groupId>
+			<artifactId>jtds</artifactId>
+			<version>${net.sourceforge.jtds.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.oracle.database.jdbc</groupId>
+			<artifactId>ojdbc8</artifactId>
+			<version>${com.oracle.jdbc.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>io.qameta.allure</groupId>
+			<artifactId>allure-testng</artifactId>
+			<version>${io.qameta.allure.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>io.qameta.allure</groupId>
+			<artifactId>allure-java-commons</artifactId>
+			<version>${io.qameta.allure.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>io.rest-assured</groupId>
+			<artifactId>rest-assured</artifactId>
+			<version>${io.rest-assured.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>io.rest-assured</groupId>
+			<artifactId>rest-assured-common</artifactId>
+			<version>${io.rest-assured.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>joda-time</groupId>
+			<artifactId>joda-time</artifactId>
+			<version>${joda-time.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.networknt</groupId>
+			<artifactId>json-schema-validator</artifactId>
+			<version>${com.networknt.json-schema-validator.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>io.qameta.allure</groupId>
+			<artifactId>allure-rest-assured</artifactId>
+			<version>${io.qameta.allure.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.google.code.gson</groupId>
+			<artifactId>gson</artifactId>
+			<version>${com.google.code.gson.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.json</groupId>
+			<artifactId>json</artifactId>
+			<version>${org.json.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+			<version>${com.fasterxml.jackson.core.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>com.github.javafaker</groupId>
+			<artifactId>javafaker</artifactId>
+			<version>${com.github.javafaker.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-context</artifactId>
+			<version>${org.springframework.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.awaitility</groupId>
+			<artifactId>awaitility</artifactId>
+			<version>${org.awaitility.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>ru.yandex.qatools.ashot</groupId>
+			<artifactId>ashot</artifactId>
+			<version>${yandex.qatools.ashot.version}</version>
+		</dependency>
+	</dependencies>
+</project>
